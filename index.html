@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ficha RPG</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FICHA RPG</h1>
+
+    <div class="menu">
+
+        <button onclick="mostrar('personagem')">PERSONAGEM</button>
+        <button onclick="mostrar('kaijus')">KAIJUS</button>
+        <!-- NOVO BOTÃO ADICIONADO AQUI -->
+        <button onclick="mostrar('mechas')">MECHAS</button>
+
+    </div>
+
+    <!-- ABA PERSONAGEM -->
+    <div id="personagem" class="aba ativa">
+
+    <div class="conteudo-personagem">
+
+                <div class="imagens">
+
+            <div class="card">
+                <h2>PERSONAGEM 
+                    NIVEL 2
+                </h2>
+                <!-- Adicionado o atributo data-frente para controlar o estado -->
+                <img id="imgPersonagem" src="personagem.png" alt="Personagem" data-frente="true">
+
+                <button onclick="trocarPersonagem()">
+                    Frente / Costas
+                </button>
+
+            </div>
+
+            <div class="card">
+                <h2>MECHA</h2>
+            
+                 <!-- Adicionado o atributo data-frente para controlar o estado -->
+                 <img id="imgMecha" src="mecha.png" alt="Mecha" data-frente="true">
+
+                <button onclick="trocarMecha()">
+                    Frente / Costas
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="status">
+
+            <h2>STATUS</h2>
+
+            <table id="tabelaStatusOriginal">
+                <tr>
+                    <th>Atributo</th>
+                    <th>Valor</th>
+                </tr>
+                
+                <tr>
+                    <td>Vida</td>
+                    <td><input type="number"></td>
+                </tr>
+
+                <tr>
+                    <td>Agilidade</td>
+                    <td><input type="number"></td>
+                </tr>
+
+                <tr>
+                    <td>Dano Extra</td>
+                    <td><input type="number"></td>
+                </tr>
+
+                <tr>
+                    <td>Defesa</td>
+                    <td><input type="number"></td>
+                </tr>
+
+            </table>
+
+            <!-- NOVA TABELA DE CLASSES -->
+            <h2 style="margin-top: 20px;">CLASSES</h2>
+
+            <table id="tabelaClasses">
+                <tr>
+                    <th>Classe</th>
+                    <th>Nível</th>
+                </tr>
+                
+                <tr>
+                    <td>Embaixador</td>
+                    <td><input type="number" min="0" value="1"></td>
+                </tr>
+
+                <tr>
+                    <td>Tripulante</td>
+                    <td><input type="number" min="0" value="1"></td>
+                </tr>
+
+                <tr>
+                    <td>Combatente</td>
+                    <td><input type="number" min="0" value="1"></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="tabela-habilidades">
+
+        <table id="tabelaHabilidades">
+
+            <thead>
+                <tr>
+                    <th>Carta</th>
+                    <th>Nome</th>
+                    <th>Força</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr><td>A</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>2</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>3</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>4</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>5</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>6</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>7</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>8</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>9</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>10</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>Q</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>J</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+                <tr><td>K</td><td><input></td><td><input type="number"></td><td><input type="text"></td></tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="secao-missoes">
+        <h2>NOVA MISSÃO</h2>
+        <div class="formulario-missao">
+            <input type="text" id="nomeNovaMissao" placeholder="Nome da missão completada...">
+            
+            <div class="recompensas-inputs">
+                <label>❤️ Vida: <input type="number" id="ganhoVida" value="0"></label>
+                <label>⚡ Agil: <input type="number" id="ganhoAgil" value="0"></label>
+                <label>⚔️ Dano: <input type="number" id="ganhoDano" value="0"></label>
+                <label>🛡️ Def: <input type="number" id="ganhoDef" value="0"></label>
+            </div>
+            
+            <button id="btnAdicionarMissao">ADICIONAR MISSÃO</button>
+        </div>
+
+        <h2>MISSÕES CONCLUÍDAS</h2>
+        <table id="tabelaMissoes">
+            <thead>
+                <tr>
+                    <th>Missão</th>
+                    <th>Recompensas</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="listaMissoesCorpo">
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- NOVA ABA KAIJUS -->
+<div id="kaijus" class="aba">
+    <div class="secao-kaijus">
+        <h2>REGISTRAR KAIJU</h2>
+        <div class="formulario-kaiju">
+            <div class="kaiju-linha-topo">
+                <input type="text" id="kaijuNome" placeholder="Nome do Kaiju...">
+                <input type="text" id="kaijuFoto" placeholder="URL da foto (Ex: kaiju.png)...">
+            </div>
+            
+            <div class="kaiju-status-inputs">
+                <label>❤️ Vida: <input type="number" id="kaijuVida" value="0"></label>
+                <label>⚡ Agilidade: <input type="number" id="kaijuAgil" value="0"></label>
+            </div>
+
+            <h3>ATAQUES (1 AO 13 / A ao K)</h3>
+            <div class="grid-ataques" id="containerCamposAtaques">
+                <!-- Gerado via JS para economizar código -->
+            </div>
+
+            <button id="btnAdicionarKaiju">CADASTRAR KAIJU</button>
+        </div>
+
+        <h2>KAIJUS REGISTRADOS</h2>
+        <div id="listaKaijusCard" class="lista-kaijus-container">
+            <!-- Os cards dos Kaijus salvos vão aparecer aqui -->
+        </div>
+    </div>
+</div>
+
+<!-- NOVA ABA MECHAS ADICIONADA AQUI -->
+<div id="mechas" class="aba">
+    <div class="secao-mechas">
+        <h2>REGISTRAR MECHA</h2>
+        <div class="formulario-mecha">
+            <div class="mecha-linha-topo">
+                <input type="text" id="mechaNome" placeholder="Nome do Mecha...">
+                <input type="text" id="mechaFoto" placeholder="URL da foto (Ex: mecha1.png)...">
+            </div>
+            
+            <div class="mecha-status-inputs">
+                <label>❤️ Vida: <input type="number" id="mechaVida" value="0"></label>
+                <label>⚡ Agilidade: <input type="number" id="mechaAgil" value="0"></label>
+                <label>⚔️ Dano Extra: <input type="number" id="mechaDano" value="0"></label>
+                <label>🛡️ Defesa: <input type="number" id="mechaDefesa" value="0"></label>
+            </div>
+
+            <button id="btnAdicionarMecha">CADASTRAR MECHA</button>
+        </div>
+
+        <h2>MECHAS REGISTRADOS</h2>
+        <div id="listaMechasCard" class="lista-mechas-container">
+            <!-- Os cards dos Mechas cadastrados vão aparecer aqui via JS -->
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,748 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#202020;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+
+    background-size:32px 32px;
+
+    font-family:'Press Start 2P', cursive;
+    color:white;
+
+}
+
+.container{
+
+    width:95%;
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:30px;
+
+}
+
+h1{
+
+    text-align:center;
+    margin-bottom:30px;
+    color:#ffe066;
+
+}
+
+.menu{
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:30px;
+
+}
+
+.menu button{
+
+    font-family:'Press Start 2P';
+    cursor:pointer;
+
+    background:#6d4c41;
+    color:white;
+
+    border:4px solid #3e2723;
+
+    padding:12px 20px;
+
+}
+
+.menu button:hover{
+
+    background:#8d6e63;
+
+}
+
+.aba{
+
+    display:none;
+
+}
+
+.ativa{
+
+    display:block;
+
+}
+
+.imagens{
+
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    flex-wrap:wrap;
+
+}
+
+.card{
+
+    width:320px;
+
+    background:#2d2d2d;
+
+    border:5px solid #777;
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+.card h2{
+
+    margin-bottom:15px;
+    font-size:14px;
+
+}
+
+.card img{
+
+    width:100%;
+    image-rendering:pixelated;
+
+}
+
+.lista{
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+}
+
+.habilidade{
+
+    display:flex;
+    align-items:center;
+
+    gap:20px;
+
+    padding:12px;
+
+    background:#2d2d2d;
+
+    border:3px solid #777;
+
+}
+
+.tecla{
+
+    width:70px;
+    height:45px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#8b0000;
+
+    border:3px solid gold;
+
+}
+
+input{
+
+    flex:1;
+
+    padding:12px;
+
+    background:#111;
+
+    color:white;
+
+    border:2px solid #555;
+
+    font-size:16px;
+
+}
+.tabela-habilidades{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+    background:#2d2d2d;
+
+    border:4px solid #777;
+
+}
+
+th{
+
+    background:#6b3e26;
+
+    color:#ffe066;
+
+    padding:14px;
+
+    border:2px solid #777;
+
+    font-size:12px;
+
+}
+
+td{
+
+    border:2px solid #555;
+
+    padding:10px;
+
+    text-align:center;
+
+}
+
+td:first-child{
+
+    color:#ffcc00;
+    font-weight:bold;
+
+}
+
+table input{
+
+    width:100%;
+
+    background:#111;
+
+    color:white;
+
+    border:2px solid #555;
+
+    padding:8px;
+
+    text-align:center;
+
+}
+
+table input[type=number]{
+
+    width:70px;
+
+}
+
+
+
+.conteudo-personagem{
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:40px;
+    flex-wrap:wrap;
+
+}
+
+.status{
+
+    width:300px;
+    background:#2d2d2d;
+    border:5px solid #777;
+    padding:20px;
+
+}
+
+.status h2{
+
+    text-align:center;
+    margin-bottom:20px;
+    color:#ffe066;
+    font-size:14px;
+
+}
+
+.status table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.status th{
+
+    background:#6b3e26;
+    color:#ffe066;
+    border:2px solid #777;
+    padding:12px;
+
+}
+
+.status td{
+
+    border:2px solid #555;
+    padding:10px;
+
+}
+
+.status input{
+
+    width:100%;
+    background:#111;
+    color:white;
+    border:2px solid #555;
+    text-align:center;
+    padding:6px;
+
+}
+
+.card button{
+
+    margin-top:15px;
+
+    width:100%;
+
+    padding:10px;
+
+    font-family:'Press Start 2P', cursive;
+
+    background:#6d4c41;
+
+    color:white;
+
+    border:3px solid #3e2723;
+
+    cursor:pointer;
+
+}
+
+.card button:hover{
+
+    background:#8d6e63;
+
+}
+
+/* ===================================
+   ÁREA DINÂMICA DE MISSÕES
+   =================================== */
+.secao-missoes {
+    margin-top: 40px;
+    background: #2d2d2d;
+    border: 5px solid #777;
+    padding: 20px;
+}
+
+.secao-missoes h2 {
+    text-align: center;
+    margin: 20px 0;
+    color: #ffe066;
+    font-size: 14px;
+}
+
+.formulario-missao {
+    background: #1a1a1a;
+    border: 3px solid #555;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-missao input[type="text"] {
+    width: 100%;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+}
+
+.recompensas-inputs {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.recompensas-inputs label {
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.recompensas-inputs input[type="number"] {
+    width: 60px;
+    background: #000;
+    color: #fff;
+    border: 2px solid #555;
+    padding: 5px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    text-align: center;
+}
+
+#btnAdicionarMissao {
+    font-family: 'Press Start 2P', cursive;
+    background: #6b3e26;
+    color: #ffe066;
+    border: 3px solid #3e2723;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#btnAdicionarMissao:hover {
+    background: #8d6e63;
+}
+
+.btn-deletar {
+    background: #8b0000;
+    color: white;
+    border: 2px solid #ff3333;
+    padding: 4px 8px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.btn-deletar:hover {
+    background: #ff0000;
+}
+
+/* ===================================
+   ÁREA EXCLUSIVA DE KAIJUS (NOVO)
+   =================================== */
+.secao-kaijus {
+    background: #2d2d2d;
+    border: 5px solid #777;
+    padding: 25px;
+}
+
+.secao-kaijus h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffe066;
+    font-size: 14px;
+}
+
+.secao-kaijus h3 {
+    font-size: 11px;
+    color: #ffcc00;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.formulario-kaiju {
+    background: #1a1a1a;
+    border: 3px solid #555;
+    padding: 20px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.kaiju-linha-topo {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.kaiju-linha-topo input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+}
+
+.kaiju-status-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.kaiju-status-inputs label {
+    font-size: 11px;
+}
+
+.kaiju-status-inputs input {
+    width: 80px;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    background: black;
+    border: 2px solid #555;
+    color: white;
+    padding: 5px;
+}
+
+/* Grid com os 13 ataques organizados */
+.grid-ataques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.item-ataque-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #252525;
+    padding: 6px;
+    border: 1px solid #444;
+}
+
+.tag-carta {
+    color: gold;
+    font-weight: bold;
+    font-size: 12px;
+    width: 25px;
+    text-align: center;
+}
+
+.item-ataque-form input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 6px;
+}
+
+#btnAdicionarKaiju {
+    font-family: 'Press Start 2P', cursive;
+    background: #8b0000;
+    color: white;
+    border: 4px solid gold;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+#btnAdicionarKaiju:hover {
+    background: #b30000;
+}
+
+/* Container de exibição dos Cards dos Monstros */
+.lista-kaijus-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card-kaiju {
+    width: 320px;
+    background: #1a1a1a;
+    border: 4px solid #8b0000;
+    padding: 20px;
+    position: relative;
+    border-radius: 4px;
+}
+
+.card-kaiju h2 {
+    font-size: 13px;
+    color: #ff3333;
+    margin-bottom: 10px;
+}
+
+.card-kaiju img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 2px solid #555;
+    background: #000;
+    margin-bottom: 10px;
+    image-rendering: pixelated;
+}
+
+.kaiju-stats-display {
+    display: flex;
+    justify-content: space-around;
+    font-size: 10px;
+    background: #252525;
+    padding: 8px;
+    border: 2px solid #444;
+    margin-bottom: 15px;
+}
+
+.card-kaiju h4 {
+    font-size: 10px;
+    color: gold;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.card-kaiju ul {
+    list-style: none;
+    text-align: left;
+    font-size: 9px;
+    line-height: 14px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.card-kaiju li {
+    border-bottom: 1px solid #333;
+    padding: 4px 0;
+}
+
+.btn-deletar-kaiju {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #8b0000;
+    color: white;
+    border: 2px solid #ff3333;
+    padding: 4px 8px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* ===================================
+   ÁREA EXCLUSIVA DE MECHAS (NOVO)
+   =================================== */
+.secao-mechas {
+    background: #2d2d2d;
+    border: 5px solid #777;
+    padding: 25px;
+}
+
+.secao-mechas h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffe066;
+    font-size: 14px;
+}
+
+.formulario-mecha {
+    background: #1a1a1a;
+    border: 3px solid #555;
+    padding: 20px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mecha-linha-topo {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mecha-linha-topo input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+}
+
+.mecha-status-inputs {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mecha-status-inputs label {
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mecha-status-inputs input {
+    width: 70px;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    background: black;
+    border: 2px solid #555;
+    color: white;
+    padding: 5px;
+}
+
+#btnAdicionarMecha {
+    font-family: 'Press Start 2P', cursive;
+    background: #1b4d3e;
+    color: #ffe066;
+    border: 4px solid #ffe066;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+#btnAdicionarMecha:hover {
+    background: #276b57;
+}
+
+.lista-mechas-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card-mecha {
+    width: 320px;
+    background: #1a1a1a;
+border: 4px solid #1b4d3e;
+padding: 20px;
+position: relative;
+border-radius: 4px;
+text-align: center;
+}
+
+.card-mecha h2 {
+  font-size: 13px;
+  color: #ffe066;
+  margin-bottom: 10px;
+}
+
+.card-mecha img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 2px solid #555;
+  background: #000;
+  margin-bottom: 10px;
+  image-rendering: pixelated;
+}
+
+.mecha-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 10px;
+  background: #252525;
+  padding: 10px;
+  border: 2px solid #444;
+}
+
+.mecha-stats-grid span {
+  text-align: left;
+}
+
+.btn-deletar-mecha {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #8b0000;
+  color: white;
+  border: 2px solid #ff3333;
+  padding: 4px 8px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.btn-deletar-mecha:hover {
+  background: #ff0000;
+}
